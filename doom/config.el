@@ -63,7 +63,20 @@
 
 
 ;; For focusing on a current node element in Org mode only
+(defun my/org-narrow-and-save-to-register-and-recenter ()
+  "Narrow subtree, save current point to register 'p', and recenter."
+  (interactive)
+  (point-to-register ?p)
+  (org-narrow-to-subtree))
+
+(defun my/widen-and-jump-from-register-and-recenter ()
+  "Widen, jump to point stored in register 'p', and recenter."
+  (interactive)
+  (widen)
+  (register-to-point ?p)
+  (recenter-top-bottom nil)) ; Recenter to middle of window
+
 (map! :after org
       :map org-mode-map
-      "s-." #'org-narrow-to-subtree
-      "s-," #'widen)
+      "s-." #'my/org-narrow-and-save-to-register-and-recenter
+      "s-," #'my/widen-and-jump-from-register-and-recenter)
