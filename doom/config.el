@@ -3,6 +3,7 @@
 ;; Place your private configuration here! Remember, you do not need to run 'doom
 ;; sync' after modifying this file!
 
+;;; Variables
 (setq frame-title-format "Emacs")
 (setq doom-theme 'modus-operandi-tritanopia)
 
@@ -14,6 +15,7 @@
 (add-to-list 'default-frame-alist '(height . 50))  ; lines of text
 (set-face-attribute 'default nil :height 150)
 
+;;; Hooks
 ;; Center Doom Emacs frame on startup and set background
 (defun my/setup-frame ()
   "Set background color and center the frame."
@@ -24,17 +26,39 @@
                         (/ (- (display-pixel-height) (frame-pixel-height)) 2))))
 (add-hook 'window-setup-hook #'my/setup-frame)
 
-;; Keybindings
-(defun previous-lines ()
+;; Open ~/work/notes.org on startup if it exists
+(defun my/open-notes-on-startup ()
+  "Open ~/work/notes.org on startup if it exists."
+  (let ((notes-file (expand-file-name "~/work/notes.org")))
+    (when (file-exists-p notes-file)
+      (find-file notes-file))))
+(add-hook 'emacs-startup-hook #'my/open-notes-on-startup)
+
+
+;;; Keybindings
+(defun my/previous-lines ()
   (interactive)
   (evil-previous-line 10))
-(defun next-lines ()
+(defun my/next-lines ()
   (interactive)
   (evil-next-line 10))
 
-(map! :n "J" #'next-lines)
-(map! :n "K" #'previous-lines)
-(map! "C-l" #'doom/toggle-line-numbers)
+(defun my/toggle-line-numbers-on-off ()
+  "Toggle line numbers on or off, avoiding relative."
+  (interactive)
+  (if (or (not display-line-numbers-type) (eq display-line-numbers-type 'relative))
+      (progn
+        (setq display-line-numbers-type t)
+        (when (fboundp 'global-display-line-numbers-mode)
+          (global-display-line-numbers-mode 1)))
+    (progn
+      (setq display-line-numbers-type nil)
+      (when (fboundp 'global-display-line-numbers-mode)
+        (global-display-line-numbers-mode -1)))))
+
+(map! :n "J" #'my/next-lines)
+(map! :n "K" #'my/previous-lines)
+(map! "C-l" #'my/toggle-line-numbers-on-off)
 (map! :desc "Delete current buffer" :leader "d" #'kill-current-buffer)
 
 
@@ -43,9 +67,3 @@
       :map org-mode-map
       "s-." #'org-narrow-to-subtree
       "s-," #'widen)
-
-;; Open ~/work/notes.org on startup if it exists
-(add-hook 'emacs-startup-hook (lambda ()
-                                (let ((notes-file (expand-file-name "~/work/notes.org")))
-                                  (when (file-exists-p notes-file)
-                                    (find-file notes-file)))))
