@@ -49,9 +49,11 @@
   },
   // User interface
   "agent": {
+    "dock": "right",
     "button": false
   },
   "collaboration_panel": {
+    "dock": "left",
     "button": false
   },
   "debugger": {
@@ -67,6 +69,7 @@
     }
   },
   "git_panel": {
+    "dock": "left",
     "button": false
   },
   "gutter": {
@@ -80,9 +83,11 @@
     "button": false
   },
   "outline_panel": {
+    "dock": "left",
     "button": false
   },
   "project_panel": {
+    "dock": "left",
     "default_width": 350,
     "button": false
   },
