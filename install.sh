@@ -24,7 +24,7 @@ brew install helm
 brew install --cask font-jetbrains-mono
 
 # Install programming languages
-brew install node@22
+brew install node@24
 brew install poetry
 
 # Karabiner
