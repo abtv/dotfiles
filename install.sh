@@ -35,6 +35,15 @@ ln -sf ~/dotfiles/karabiner.json ~/.config/karabiner/karabiner.json
 mkdir -p ~/Library/Application\ Support/com.mitchellh.ghostty
 ln -sf ~/dotfiles/ghostty/config ~/Library/Application\ Support/com.mitchellh.ghostty/config
 
+# agterm
+mkdir -p ~/.config/agterm
+ln -sf ~/dotfiles/agterm/ghostty.conf ~/.config/agterm/ghostty.conf
+ln -sf ~/dotfiles/agterm/keymap.conf ~/.config/agterm/keymap.conf
+# agterm rewrites settings.json itself, so copy it (only if missing) instead of linking
+mkdir -p ~/Library/Application\ Support/agterm
+[ -f ~/Library/Application\ Support/agterm/settings.json ] || \
+  cp ~/dotfiles/agterm/settings.json ~/Library/Application\ Support/agterm/settings.json
+
 # Git
 ln -sf ~/dotfiles/.gitignore_global ~/.gitignore_global
 

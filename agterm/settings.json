@@ -1,0 +1,10 @@
+{
+  "confirmCloseSession" : true,
+  "confirmQuit" : false,
+  "flaggedViewLayout" : "tree",
+  "fontSize" : 15,
+  "newSessionDirectory" : "currentSession",
+  "restoreMode" : "live",
+  "theme" : "Dayfox",
+  "welcomeShown" : true
+}
