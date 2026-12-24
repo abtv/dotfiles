@@ -15,7 +15,7 @@
 | Tool            | Usage              |
 |-----------------|--------------------|
 | Karabiner       | Better keyboard    |
-| Ghostty         | Terminal emulator  |
+| agterm          | Terminal emulator  |
 | Zed             | Code editor        |
 | Claude          | Co-pilot           |
 | neovim          | Text editor        |
@@ -29,11 +29,9 @@
 | Command  | Action             |
 |----------|--------------------|
 | Cmd-1    | Switch to Safari   |
-| Cmd-2    | Switch to Ghostty  |
+| Cmd-2    | Switch to agterm   |
 | Cmd-3    | Switch to Slack    |
-| Cmd-7    | Switch to IntelliJ |
 | Cmd-9    | Switch to Zed      |
-| Cmd-0    | Switch to Notes    |
 | Cmd-Spc  | Switch language    |
 | Ctrl-Spc | Open Spotlight     |
 

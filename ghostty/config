@@ -1,5 +1,0 @@
-window-save-state = always
-keybind = cmd+r=prompt_tab_title
-theme = dayfox
-background = #dddddd
-font-size = 15

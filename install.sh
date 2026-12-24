@@ -1,5 +1,5 @@
 # Install UI programs
-brew install --cask ghostty
+brew install --cask umputun/apps/agterm
 brew install --cask karabiner-elements
 brew install --cask raycast
 brew install --cask zed
@@ -31,10 +31,6 @@ brew install poetry
 mkdir -p ~/.config/karabiner
 ln -sf ~/dotfiles/karabiner.json ~/.config/karabiner/karabiner.json
 
-# Ghostty
-mkdir -p ~/Library/Application\ Support/com.mitchellh.ghostty
-ln -sf ~/dotfiles/ghostty/config ~/Library/Application\ Support/com.mitchellh.ghostty/config
-
 # agterm
 mkdir -p ~/.config/agterm
 ln -sf ~/dotfiles/agterm/ghostty.conf ~/.config/agterm/ghostty.conf
@@ -56,7 +52,6 @@ ln -sf ~/dotfiles/.editorconfig ~/.editorconfig
 # Vim and VimMode
 mkdir -p ~/.config/nvim
 ln -sf ~/dotfiles/vimrc ~/.config/nvim/init.vim
-ln -sf ~/dotfiles/vimrc ~/.ideavimrc
 ln -sf ~/dotfiles/vimrc ~/.vimrc
 
 # Vim as a Git editor

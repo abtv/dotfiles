@@ -26,9 +26,3 @@ nnoremap <Leader>wm :only<CR>
 nnoremap <Leader>ww <C-W>w
 nnoremap <Leader>wv :vsplit<CR>
 nnoremap <Leader>ws :split<CR>
-
-if !has("nvim")
-  " IntelliJ
-  nnoremap <leader>r :action RecentFiles<CR>
-  nnoremap <leader>a :action ActivateDatabaseToolWindow<CR>
-endif
