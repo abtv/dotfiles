@@ -1,7 +1,6 @@
 # Install UI programs
 brew install --cask umputun/apps/agterm
 brew install --cask karabiner-elements
-brew install --cask raycast
 brew install --cask zed
 
 # Install CLI programs
